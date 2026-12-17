@@ -16,10 +16,10 @@ When the user asks why an account was assigned a certain way, call `get_scenario
 
 ## Overrides: adjusting results without re-running
 
-If the user disagrees with a handful of rows, or wants a broad rule applied on top, override rather than re-running the whole carve.
+If the user disagrees with a handful of rows, or wants a broad rule applied on top, override rather than re-running the whole carve. (Overrides change a scenario's *results* only; to edit underlying account data on the project's account sheet, see [account-sheet.md](account-sheet.md).)
 
 `set_carve_project_scenario_account_sheet_overrides`:
-- `row_key` is the `gw_row_number` from the account sheet CSV, as an integer.
+- `row_key` is the `gw_row_number` from the account sheet CSV, as an integer. Look it up behind the scenes; never ask the user for row numbers.
 - Max 100 overrides per call, so split larger updates.
 - Omit `rationale` and it is generated for you.
 - `result=null` clears an override. An empty string is rejected, so use null.
