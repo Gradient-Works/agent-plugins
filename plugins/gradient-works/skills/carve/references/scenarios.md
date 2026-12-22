@@ -10,7 +10,7 @@ send_carve_message  ──►  get_carve_turn (every 30s)  ──►  status: co
 
 **1. Create the scenario, then talk through the requirements.** Discuss what the user actually wants before sending anything. Then `send_carve_message` with the requirements.
 
-**2. Poll `get_carve_turn` every 30 seconds.** Continue until the status is `completed`, `failed`, or `interrupted`. Do not send another message while a turn is `in_progress` (it returns 409). Each message needs a fresh UUID `idempotency_key`. If the submission outcome is unknown because of a transport failure, retry with the same key. After a confirmed failed or interrupted turn, use a new key to retry.
+**2. Poll `get_carve_turn` every 30 seconds.** Continue until the status is `completed`, `failed`, or `interrupted`. Do not send another message while a turn is `in_progress` (it is refused). Each message needs a fresh UUID `idempotency_key`. If the submission outcome is unknown because of a transport failure, retry with the same key. After a confirmed failed or interrupted turn, use a new key to retry.
 
 **3. Confirm the restated requirements.** The agent restates what it understood. Present that restatement **verbatim**, without paraphrasing or summarizing, and ask whether it looks right and whether to run. If the user has changes, send them back and repeat. If they approve, tell the agent to run.
 
@@ -26,23 +26,24 @@ That is only the current state, though. If you need the earlier back-and-forth, 
 
 ## Copying and cloning scenarios
 
-Two tools duplicate a scenario for different purposes:
-
-| Tool | Scope | What it copies |
+| User wants | How | What comes over |
 |---|---|---|
-| `copy_carve_project_scenario` | Across or within current projects (409 on older projects) | **Requirements, description, and design settings only** — no results, overrides, or chat history. Starts unexecuted, using the destination project's `{{variables}}` (ideal for templated scenarios on new data). Works even before the destination has data. |
-| `clone_carve_project_scenario` | Same project only | Independent snapshot keeping **existing results, overrides, and chat history**. |
+| A copy in the same project | `clone_carve_project_scenario` (ask what to call it) | An independent copy that keeps **existing results, overrides, and chat history**. |
+| The same requirements in a **new** project, for a fresh run | `create_carve_project` with `source_scenario` (see [project-data.md](project-data.md)) | **Requirements, description, and design settings only.** It hasn't run, and its `{{variables}}` take the new project's values (ideal for templated scenarios on new data). |
+| The same requirements without old results in a project that already exists | No copy tool does this. Create a scenario and send the original's requirements (from `get_carve_session`) with `send_carve_message`. | Only what you send. |
 
-### Before copying, ask
+For a copy within the same project, ask whether they want to keep the existing results or start fresh from the requirements, unless they already said.
 
-Unless the user already specified these, stop and ask in plain language first:
+### Before copying into a new project, ask
 
-1. **Results vs. fresh requirements** (same project only): keep existing results (`clone_carve_project_scenario`) or copy just the requirements for a fresh run (`copy_carve_project_scenario`)?
-2. **Which scenario** (when the source project has multiple): list options by name via `list_carve_project_scenarios`.
-3. **Name:** what to call the copy (defaults to the original name; must be unique in the destination or returns 409).
-4. **Analysis card layout** (`copy_carve_project_scenario`): whether to set `include_layout: true`. Only card types and positions are copied (no old titles or numbers); cards populate after the first run, and any card whose required column is missing on the new data (e.g. state/zip for a map) shows an error card.
-5. **Data sources** (if the destination has no account data yet): offer to copy `source_data_sources` returned by `copy_carve_project_scenario` or upload new files (see [project-data.md](project-data.md)).
+Unless the user already specified these, ask in plain language first:
 
-### After copying requirements
+1. **Which scenario** (when the source project has several): list them by name via `list_carve_project_scenarios`. Only one can be copied per new project.
+2. **Analysis card layout:** whether to copy it too (`include_layout: true`). The cards appear after the new scenario's first run.
+3. **Settings and data:** what else the new project should start with. If the requirements use `{{variables}}`, offer to bring over that project's settings (`source_project_id`) so the variables come too.
 
-Call `get_carve_session` right after `copy_carve_project_scenario` and share the Carve agent's opening recap — it lists the copied requirements, asks for any `{{variables}}` missing values in the destination project, and asks whether to run.
+The copy keeps the original's name. If the user wants another name, use `rename_carve_project_scenario` afterwards.
+
+### After copying into a new project
+
+`create_carve_project` returns the copy's `scenario_id`. Call `get_carve_session` with it and share the Carve agent's opening message: it lists the copied requirements, asks for any `{{variables}}` that have no value, and offers to run. Make sure the project has a primary data source before running.

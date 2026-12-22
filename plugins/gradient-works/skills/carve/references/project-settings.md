@@ -1,6 +1,6 @@
 # Project settings: rules, memory, and variables
 
-Rules, memory, and variables are project-level settings shared across every scenario in a project (precedence: **rules → memory → scenario requirements and chat**). Every call takes `project_id`; rules and variables require a current project (older projects return 409).
+Rules, memory, and variables are project-level settings shared across every scenario in a project (precedence: **rules → memory → scenario requirements and chat**). Every call takes `project_id`; rules and variables require a current project (older projects are refused).
 
 ## Which tool, when
 
@@ -19,7 +19,7 @@ Rules, memory, and variables are project-level settings shared across every scen
 
 - Both `update_carve_project_rules` and `update_carve_project_memory` **replace the entire document** (including agent-saved memory notes; empty `content` clears all). Always read first, merge changes, and confirm before overwriting or clearing.
 - Already-run scenarios keep their results; updates apply on future runs (rules) or turns (memory).
-- Only the project owner or an account admin can change rules (via `update_carve_project_rules` or chat). Other editors get 403 — explain plainly instead of retrying.
+- Only the project owner or an account admin can change rules (via `update_carve_project_rules` or chat). Other editors are refused — explain plainly instead of retrying.
 
 ## Variables
 

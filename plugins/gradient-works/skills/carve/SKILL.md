@@ -13,7 +13,7 @@ Carve applies allocation rules the user describes in plain language: splitting a
 | Term | Meaning |
 |---|---|
 | **Project** | The container. Owns the data, project-wide settings, and one or more scenarios. |
-| **Data source** | Something attached to a project that supplies rows. Through the MCP tools, upload a CSV or Excel file, export a market map, or copy a source from another project the user can access. Salesforce reports and HubSpot lists can only be configured in the Gradient Works web app. |
+| **Data source** | Something attached to a project that supplies rows. Through the MCP tools, upload a CSV or Excel file, export a market map, or, when creating a project, copy sources from other projects the user can view. Salesforce reports and HubSpot lists can only be configured in the Gradient Works web app. |
 | **Account sheet** | The table scenarios read from, and where results are written back as columns. A project's primary data source *is* the account sheet, so a single source on its own is enough. Additional sources supply extra columns only once their join columns are configured in the web app. Column settings (types, roles, editability, picklists) and cell edits are managed over MCP. |
 | **Rules** | Project-wide guardrails in markdown set by the project owner or an account admin (e.g. "never split parent/child accounts"). The Carve agent follows them in every scenario, ahead of memory, scenario requirements, and chat. |
 | **Memory** | Project-wide notes in markdown about the data and business context (e.g. what a column means or how regions map). The Carve agent reads it in every scenario and adds to it as it learns in chat. |
@@ -41,7 +41,7 @@ Carve applies allocation rules the user describes in plain language: splitting a
 ## Confirm before
 
 - Proceeding with a credit charge after a credit preview (show the credit cost and remaining balance first)
-- Replacing an existing primary data source (via upload or copy)
+- Replacing an existing primary data source
 - Overwriting or clearing project rules or memory
 - Deleting a project variable (permanent; existing `{{name}}` references stay as text)
 - Running a carve
