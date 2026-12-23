@@ -42,7 +42,7 @@ Unless the user already specified these, ask in plain language first:
 2. **Analysis card layout:** whether to copy it too (`include_layout: true`). The cards appear after the new scenario's first run.
 3. **Settings and data:** what else the new project should start with. If the requirements use `{{variables}}`, offer to bring over that project's settings (`source_project_id`) so the variables come too.
 
-The copy keeps the original's name. If the user wants another name, use `rename_carve_project_scenario` afterwards.
+The copied scenario keeps the original scenario's name; the new project uses the `name` you pass. To rename the scenario, use `rename_carve_project_scenario` afterwards.
 
 ### After copying into a new project
 
