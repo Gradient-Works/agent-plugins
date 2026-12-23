@@ -53,6 +53,16 @@ To have your own agent do all of this for you, point it at
 The MCP server comes with the plugin. Sign in when prompted, or run
 `claude mcp login gradient-works`.
 
+**Updates:** auto-update is off by default. To turn it on, run `/plugin`, open
+**Marketplaces**, select **gradient-works-plugins**, and turn on auto-update. To
+update manually, run both commands, then restart Claude Code or run
+`/reload-plugins`:
+
+```shell
+claude plugin marketplace update gradient-works-plugins
+claude plugin update gradient-works@gradient-works-plugins
+```
+
 <details>
 <summary>Configure the server manually instead</summary>
 
